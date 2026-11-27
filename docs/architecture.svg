@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 720" width="1260" height="720" role="img" aria-labelledby="title desc" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="title">Engineering Assistant architecture</title>
+  <desc id="desc">A web browser uses streamlit_app.py, which calls embedding.py, query.py and llm.py. A terminal uses main.py and graph.py, which call llm.py only. embedding.py downloads its model from Hugging Face, query.py searches a Pinecone index, and llm.py calls the Groq API. The index is filled by an ingestion process outside this repository.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .user    { fill: #f1f5f9; stroke: #475569; stroke-width: 1.5; }
+    .entry   { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; }
+    .module  { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.5; }
+    .ext     { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.5; }
+    .outside { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .repo    { fill: none; stroke: #cbd5e1; stroke-width: 1.5; }
+    .title   { font-size: 22px; font-weight: 600; fill: #0f172a; }
+    .col     { font-size: 13px; font-weight: 600; fill: #64748b; text-anchor: middle; }
+    .h       { font-size: 15px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+    .t       { font-size: 13px; fill: #334155; text-anchor: middle; }
+    .b       { font-size: 13px; fill: #334155; }
+    .l       { font-size: 12px; fill: #475569; text-anchor: middle; }
+    .line    { fill: none; stroke: #475569; stroke-width: 1.5; }
+    .dash    { stroke-dasharray: 6 4; }
+  </style>
+
+  <rect width="1260" height="720" fill="#ffffff"/>
+  <text class="title" x="30" y="38">Engineering Assistant: architecture</text>
+
+  <text class="col" x="110" y="76">Users</text>
+  <text class="col" x="390" y="76">Entry points</text>
+  <text class="col" x="815" y="76">backend/ modules</text>
+  <text class="col" x="1135" y="76">External</text>
+
+  <rect class="repo" x="240" y="90" width="720" height="550" rx="12"/>
+  <text class="l" x="600" y="625">Code in this repository</text>
+
+  <!-- Users -->
+  <rect class="user" x="30" y="205" width="160" height="70" rx="8"/>
+  <text class="h" x="110" y="245">Web browser</text>
+  <rect class="user" x="30" y="500" width="160" height="70" rx="8"/>
+  <text class="h" x="110" y="540">Terminal</text>
+
+  <!-- Entry points -->
+  <rect class="entry" x="260" y="120" width="260" height="240" rx="8"/>
+  <text class="h" x="390" y="156">streamlit_app.py</text>
+  <text class="t" x="390" y="180">Web chat with retrieval (RAG)</text>
+  <text class="b" x="290" y="222">• keeps chat history per session</text>
+  <text class="b" x="290" y="246">• runs the retrieval steps</text>
+  <text class="b" x="290" y="270">• builds the prompt</text>
+  <text class="b" x="290" y="294">• shows the reply</text>
+
+  <rect class="entry" x="260" y="470" width="260" height="130" rx="8"/>
+  <text class="h" x="390" y="501">backend/main.py</text>
+  <text class="h" x="390" y="523">backend/graph.py</text>
+  <text class="t" x="390" y="553">Terminal chat, no retrieval</text>
+  <text class="t" x="390" y="575">LangGraph, one run per question</text>
+
+  <!-- Backend modules -->
+  <rect class="module" x="690" y="120" width="250" height="90" rx="8"/>
+  <text class="h" x="815" y="148">embedding.py</text>
+  <text class="t" x="815" y="171">all-mpnet-base-v2</text>
+  <text class="t" x="815" y="192">runs locally, 768 dimensions</text>
+
+  <rect class="module" x="690" y="250" width="250" height="90" rx="8"/>
+  <text class="h" x="815" y="278">query.py</text>
+  <text class="t" x="815" y="301">query_vector(top_k=3)</text>
+  <text class="t" x="815" y="322">uses PINECONE_* settings</text>
+
+  <rect class="module" x="690" y="470" width="250" height="130" rx="8"/>
+  <text class="h" x="815" y="505">llm.py</text>
+  <text class="t" x="815" y="531">ChatGroq, temperature 0.5</text>
+  <text class="t" x="815" y="553">qwen/qwen3.8-27b</text>
+  <text class="t" x="815" y="575">uses GROQ_API_KEY</text>
+
+  <!-- External -->
+  <rect class="ext" x="1040" y="130" width="190" height="70" rx="8"/>
+  <text class="h" x="1135" y="160">Hugging Face Hub</text>
+  <text class="t" x="1135" y="182">embedding model files</text>
+
+  <rect class="ext" x="1040" y="255" width="190" height="80" rx="8"/>
+  <text class="h" x="1135" y="288">Pinecone index</text>
+  <text class="t" x="1135" y="311">vectors + text metadata</text>
+
+  <rect class="outside" x="1040" y="385" width="190" height="65" rx="8"/>
+  <text class="h" x="1135" y="413">Ingestion</text>
+  <text class="t" x="1135" y="434">not in this repository</text>
+
+  <rect class="ext" x="1040" y="495" width="190" height="80" rx="8"/>
+  <text class="h" x="1135" y="528">Groq API</text>
+  <text class="t" x="1135" y="551">hosts the Qwen model</text>
+
+  <!-- Connections -->
+  <path class="line" d="M190,240 H260" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M190,535 H260" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <path class="line" d="M520,165 H690" marker-end="url(#arrow)"/>
+  <text class="l" x="605" y="156">1. embed question</text>
+  <path class="line" d="M520,295 H690" marker-end="url(#arrow)"/>
+  <text class="l" x="605" y="286">2. find matches</text>
+  <path class="line" d="M520,335 H580 V505 H690" marker-end="url(#arrow)"/>
+  <text class="l" x="635" y="496">3. prompt</text>
+  <path class="line" d="M520,565 H690" marker-end="url(#arrow)"/>
+  <text class="l" x="605" y="556">chat history</text>
+
+  <path class="line dash" d="M1040,165 H940" marker-end="url(#arrow)"/>
+  <text class="l" x="990" y="156">first run</text>
+  <path class="line" d="M940,295 H1040" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="l" x="990" y="286">HTTPS</text>
+  <path class="line" d="M940,535 H1040" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="l" x="990" y="526">HTTPS</text>
+  <path class="line dash" d="M1135,385 V335" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <path class="line" d="M260,668 H300"/>
+  <text class="b" x="310" y="673">runtime call</text>
+  <path class="line dash" d="M430,668 H470"/>
+  <text class="b" x="480" y="673">setup step or outside this repository</text>
+  <text class="b" x="260" y="700">Settings come from .env locally, or from Streamlit secrets when deployed.</text>
+</svg>
